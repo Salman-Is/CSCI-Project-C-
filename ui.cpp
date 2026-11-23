@@ -76,7 +76,7 @@ string statusText(StatusType status){
 
 // looks more complex than it is, just prints out the battle UI based on the current enemy and player stats
 // Parameters: enemy -> enemy we are fighting, isPlayerTurn -> self explanitory, used bevcause player turn needs a different ui (slightly)
-void battleUI(Enemy enemy, bool isPlayerTurn) {
+void battleUI(Enemy enemy, bool isPlayerTurn, bool hasAssist) {
 
     cout << "╔═════════════════════════════▪" << RED "■" NORMAL << "▪═════════════════════════════╗" << endl << endl;
     cout << "  [ " << RED << enemy.name << NORMAL << " ]" << endl << "  Status: [ " << statusText(enemy.currentStatus) 
@@ -98,7 +98,8 @@ void battleUI(Enemy enemy, bool isPlayerTurn) {
     
     if(isPlayerTurn) {
         cout << "         [ 1 | STRIKE ]  [ 2 | SPELL  ]  [ 3 | SKILL  ]      " << endl;
-        cout << "         [ 4 | ITEM   ]  [ 5 | -----  ]  [ 6 | FLEE   ]      " << endl << endl;
+        if (!hasAssist) cout << "         [ 4 | ITEM   ]  [ 5 | ------ ]  [ 6 | FLEE   ]      " << endl << endl;
+        if (hasAssist)  cout << "         [ 4 | ITEM   ]  [ 5 | ASSIST ]  [ 6 | FLEE   ]      " << endl << endl;
     }
 
 }
@@ -656,7 +657,7 @@ char options() {
     cout << "│   EXPLORE                           │ │   INSPECT                           │" << endl;
     cout << "│                                     │ │                                     │" << endl;
     cout << "│   [ 1 | ADVANCE ] [ 2 | SEARCH  ]   │ │   [ a | ITEMS   ] [ b | WEAPON  ]   │" << endl;
-    cout << "│   [ 3 | BATTLE  ] [ 4 | TRAVEL  ]   │ │   [ c | AMULETS ] [ d | SPELLS  ]   │" << endl;
+    cout << "│   [ 3 | FIGHT   ] [ 4 | TRAVEL  ]   │ │   [ c | AMULETS ] [ d | SPELLS  ]   │" << endl;
     cout << "│   [ 5 | CRAFT   ] [ 6 | ENEMIES ]   │ │   [ e | SKILLS  ] [ f | STATS   ]   │" << endl; 
     cout << "│                                     │ │                                     │" << endl;
     cout << "╘═════════════════<" << BLUE "♦" NORMAL << ">═════════════════╛ ╘═════════════════<" << BLUE "♦" NORMAL << ">═════════════════╛" << endl;
@@ -680,7 +681,7 @@ char options() {
         break;
 
     case '2': // <-------------- SEARCH ---------------->
-        monestary();
+        shop("Erics Emporium", {spellBook, flintLock, flameFlask, prisonerSet, healingPotion, chamomile}, GREEN);
         return '2'; 
         break;
 
@@ -787,41 +788,45 @@ char options() {
 // Parameters: "tag" (name of the dialouge blurb), lines of text
 // Returns the count of lines found, fills 'lines' array
 int loadDialogueLines(string tag, char lines[32][512]) {
-    char fileName[] = "dialouge.txt";
-    FILE *file = fopen(fileName, "r");
+    const char* fileName = "dialouge.txt";
+    ifstream file(fileName);
 
-    if (!file) {
+    if (!file.is_open()) {
         cout << "Could not open " << fileName << endl;
         return -1;
     }
 
-    char line[256];
+    string line;
     int count = 0;
-    int found = 0;
+    bool found = false;
 
-    char target[64];
-    sprintf(target, "[%s]", tag.c_str());
+    string target = "[" + tag + "]";
 
-    while (fgets(line, sizeof(line), file)) {
-        line[strcspn(line, "\n")] = '\0';
+    while (getline(file, line)) {
 
-        if (strlen(line) == 0) continue;
+        if (line.empty()) continue;
 
         if (line[0] == '[') {
-            if (strcmp(line, target) == 0) {
-                found = 1;
+            if (line == target) {
+                found = true;
                 continue;
-            } else if (found) {
+            }
+            else if (found) {
                 break;
             }
         }
+
         if (found) {
-            strcpy(lines[count], line);
+            if (count >= 32) break;
+
+            strncpy(lines[count], line.c_str(), 511);
+            lines[count][511] = '\0';
+
             count++;
         }
     }
 
-    fclose(file);
+    file.close();
 
     if (!found) {
         cout << "Dialogue tag [" << tag << "] not found.\n";
@@ -830,7 +835,6 @@ int loadDialogueLines(string tag, char lines[32][512]) {
 
     return count;
 }
-
 // Prints out a dialouge box for the player based on what loadDialougeLines collected
 // Parameters: name -> name of the character, color -> color of the current line/nametag, tag -> the "tag" that we look for from dialouge.txt
 //             isLast -> checks if it is the last reply so it wont clear (for replies to keep the last message up there)
@@ -1012,9 +1016,9 @@ void travel() {
     system("cls");
     cout << "╔════════════════════════════════════════════════════════════════════════════════╗" << endl;
     cout << "║                                                                                ║" << endl;
-    cout << "║                                                       ......                   ║" << endl;
+    cout << "║    The Kingdom of                                     ......                   ║" << endl;
     cout << "║                                  ..         _.. .-.._/      \\                  ║" << endl;
-    cout << "║                                 /  \\ . .-..                  \\                 ║" << endl;
+    cout << "║          Linaura                /  \\ . .-..                  \\                 ║" << endl;
     cout << "║                               ..                              ;                ║" << endl;
     cout << "║                    _....,    ./                              .                 ║" << endl;
     cout << "║               _....;     \\...)               " << travelNum(9) << "             `                 ║" << endl;

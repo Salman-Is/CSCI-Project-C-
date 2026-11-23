@@ -6,7 +6,7 @@
 
 void bar(int currentVal, int maxVal, string color);
 void percentBar(int currentNum, int maxNum, int maxBars, string color, string icon);
-void battleUI(Enemy enemy, bool isPlayerTurn);
+void battleUI(Enemy enemy, bool isPlayerTurn, bool hasAssist);
 char options();
 string statusText(StatusType status);
 int selectSpellUI(Player& player);

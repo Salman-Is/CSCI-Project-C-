@@ -187,7 +187,7 @@ int battle(Enemy enemy){
             if (player.isAlive() == false){break;}
             
             cout << BOLD << "                         < Your Turn >" << UNBOLD << endl;
-            battleUI(enemy, true);
+            battleUI(enemy, true, false);
             cout << "What will you do? > ";
             int choice;
             cin >> choice;
@@ -217,7 +217,7 @@ int battle(Enemy enemy){
             if (enemy.isAlive() == false){break;}
 
             cout << BOLD << "                        < Enemy Turn >" << UNBOLD << endl;
-            battleUI(enemy, false);
+            battleUI(enemy, false, false);
             Sleep(2000);
             int damage = enemyTurn(player, enemy, enemy.currentStamina, enemy.skillLevel);
             // Enemy used an attack
@@ -304,7 +304,7 @@ int tutorialBattle(Enemy enemy) {
                 cout << "Make sure that becomes 0 before yours does!" << endl << endl;
             }
 
-            battleUI(enemy, true);
+            battleUI(enemy, true, false);
 
             if (firstTurn) {
                 cout << endl;
@@ -318,7 +318,7 @@ int tutorialBattle(Enemy enemy) {
 
                 firstTurn = false;
                 system("cls");
-                battleUI(enemy, true);
+                battleUI(enemy, true, false);
             }
 
             cout << "What will you do? > ";
@@ -380,7 +380,7 @@ int tutorialBattle(Enemy enemy) {
             }
 
             cout << BOLD << "            < Enemy Turn >" << UNBOLD << endl;
-            battleUI(enemy, false);
+            battleUI(enemy, false, false);
 
             cout << enemy.name << " is preparing to attack!" << endl;
             cout << "Get ready, the enemy will swing at you in a pattern." << endl;
@@ -661,7 +661,7 @@ void useSpell(Enemy& enemy){
     }
     
     system("cls");
-    battleUI(enemy, true);
+    battleUI(enemy, true, false);
 
     spell = player.spells.at(choice);
 
@@ -856,7 +856,7 @@ int enemyTurn(Player& player, Enemy& enemy, int patternLength, int difficultyLev
 
         Sleep(200); cout << endl << "3, "; Sleep(900); cout << "2, "; Sleep(900); cout << "1"; Sleep(100);
         system("cls");
-        battleUI(enemy, false);
+        battleUI(enemy, false, false);
         
         cout << "Enter counter sequence: " << BOLD << BLUE;
         cin >> user_pat;

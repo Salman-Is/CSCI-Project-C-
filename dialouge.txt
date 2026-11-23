@@ -121,9 +121,8 @@ I suggest you explain yourself quickly for your own sake.
 [CORVIN_2]
 Haney sent you. Of course he did.
 He collects more bodies than a fangwolf. Ya really think you're a threat to the Bandits?
-Fine. Corvin. Don't bother telling me your name, I'd only forget it.
-Most things that walk in looking like that don't last long enough to be worth remembering,
-especially one who's after the Crown.
+Fine. Corvin. Don't bother telling me your name, I'd only forget it. I see your seal.
+Few who come in such a state endure long enough to be remembered, and fewer still who seek the Crown.
 
 [CORVIN_3]
 S'pose that attack on the river in the outskirts was your party huh?
@@ -158,6 +157,83 @@ Feel free to prepare your weaponry in the meantime.
 What's in it for you? Do I look like I have a list?
 You get whatever they got, I don't care for stuff. We leave at dawn tommorow.
 Feel free to prepare your weaponry in the meantime.
+
+[CORVIN_7]
+Awake yet? If you ain't you best get up now, we haven't got much time for prep. Bandits operate at night you see.
+They sleep in the morning, but they always keep guards up. We have a small window to enter the base.
+While the nightguards are distracted, and after their Captain, Blackbane, falls asleep. 5 minutes at best.
+We need to cut him down before he know's whats what. He's by far the most fearsome man in the Outskirts.
+I doubt we could take him head on.
+
+[CORVIN_8a]
+You shouldn't care, the man has never heard of honor. He's ruthless and underhanded. Let me tell you something.
+The ruler of the Southern Expanse is a Crownseeker named Torne. He and Blackbane are fierce rivals. 
+They fought for control over the desert for decades before the Earl's death. They say the desert sand is stained red to this day.
+Blackbane once slew Torne’s daughter in vengeance for a stolen shipment of rifles. For that alone.
+So leave your mercy for those who deserve it, and look upon him as nothing more than filth.
+This is the only path that can succeed.
+
+[CORVIN_8b]
+Ha! You must be seeking your own death. Blackbane is the rival of Torne, the Desert Dweller. 
+Neither of us can measure against him.
+He is cruel, cunning, and underhanded. He slew Torne’s daughter only to break the man’s spirit.
+No. If you wish to live, you will do as I say. This is the only path that can succeed.
+
+[CORVIN_9]
+Here's the plan. After weeks of study, I can confidently say our best time to strike is half past six. 
+We will wait until they arrive. Once they do, we will wait until their dinner has concluded, then we strike.
+Blackbanes quarters are ont he south side of their base.
+We can quite easily make it there without drawing attention to ourselves if you lead some duskhounds with some flesh.
+
+[CORVIN_10]
+Fight some monsters while we prepare, a lot of them will have some meat on their bones, once you have a sliver of it, 
+meet me back here at the barn, I'll gather some weaponry before we head out.
+
+[CORVIN_11]
+Well done, you brought what we need. Here, I got a lil' somthing for you too. Might assist ya in escaping death.
+You can equip it if you like, it's up to you.
+Steel yourself, you know as well as I do what's ahead.
+
+[NAR_4]
+Corvin Ash hand's you an old rifle. It's wooden handle is worn and its metal barrel is rusted. 
+But it works nearly as well as it once had.
+
+[NAR_5]
+You and Ash walk for about an hour until you reach an old Knight's Outpost.
+You start to understand why Ash is so keen on taking the Blackbane Bandits down...
+
+You place the meat where the duskhounds can find them.
+When they do, the guards stationed at the front go on to fight them.
+You and Ash stay in the treeline and walk towards the southern side of the compound.
+
+[NAR_6]
+You reach the window and quietly sneak inside, Corvin just behind you. 
+He takes a dagger out and readies it, knife to Blackbanes throat.
+
+Suddenly, the duskhounds from earlier leap through the window, expecting more meat.
+The loud growling and struggle wakes Blackbane. With a swift slash he takes the duskhounds down.
+He then turns to the two of you...
+
+[BLACKBANE_1]
+Well, you just don't know when to quit huh Corvin? You are a sad, pathetic man. Pursuing me after all these years.
+It was you who failed your Knights, Corvin. Looks like I'll have to teach you that lesson again...
+
+[BLACKBANE_2]
+And what do we have here? Another Crownseeker eh? You I heard one of yeh squirmed away from my crew the other day.
+And like a moth to a flame you return to have your seal taken once more!
+You lot will be executed by nightfall, in front of the whole of Millmore for what you've tried today!
+You boys, take the Seeker to the hall, mess 'em up a little. Make sure they're nice and ready for the stake tommorow!
+I'll have a chat with our other guest in the other room.
+
+[BANDIT_1]
+You've got it boss! It's always fun to find a worm who doesn't know what happens on the surface!
+
+[CORVIN_12]
+YOU RATS! I'll kill all of you! Three have died by my hands already, a further thirteen doesn't sound too bad to me!
+
+[NAR_7]
+Blackbane hits the side of Corvins face with his fist, and he is knocked out.
+The Bandits drag you off into the hall while Blackbane drags Corvin into the dungeons below.
 
 
 

@@ -14,6 +14,7 @@
 #include <limits>
 #include <conio.h>
 #include <functional>
+#include <fstream>
 
 #include <mmsystem.h>
 #pragma comment(lib, "winmm.lib")

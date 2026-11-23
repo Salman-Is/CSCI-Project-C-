@@ -123,21 +123,113 @@ void monestary() {
 }
 
 void shop(string name, vector<Item> wares, string color){
-    cout << "╔═════════════════════════<" << color << "o" NORMAL << ">═════════════════════════╗" << endl;
-    cout << "[ # | " << name << endl;
-    cout << "╚═════════════════════════<" << color << "o" NORMAL << ">═════════════════════════╝" << endl << endl;
+    system("cls");
 
-    int counter = 0;
-    for (int i = 0; i < wares.size(); i++){
-        cout << "  [ " << right << setfill('0') << setw(2) << (i + 1) << left << setfill(' ') << " ] "
-        << wares.at(i).getColor() << setw(20) << wares.at(i).getName() << NORMAL;
-        counter++;
-        if(counter >= 2) {
-            counter = 0;
-            cout << endl;
+    while(1){
+        cout << "╔═════════════════════════<" << color << "o" NORMAL << ">═════════════════════════╗" << endl;
+        cout << " " << name << endl;
+        cout << "╚═════════════════════════<" << color << "o" NORMAL << ">═════════════════════════╝" << endl << endl;
+
+        cout << "Welcome to " << color << name << NORMAL << "! What would you like to do?" << endl << endl;
+
+        cout << "╔═════════════════════════<" << color << "o" NORMAL << ">═════════════════════════╗" << endl;
+        cout << "[ 0 | Return ] [ B | Buy ] [ S | Sell ]" << endl;
+        cout << "╚═════════════════════════<" << color << "o" NORMAL << ">═════════════════════════╝" << endl << endl;
+
+        char choice;
+        int type = 0;
+        cin >> choice;
+        cout << "> ";
+        
+        switch (choice){
+        case 'b': type = 1; break;
+        case 'B': type = 1; break;
+        case 's': type = 2; break;
+        case 'S': type = 2; break;
+        default: return; break;
+        }
+
+        // Buy Menu
+        if(type == 1){
+            int choice = -1;
+            while(choice != 0){
+                system("cls");
+                cout << "╔═════════════════════════<" << color << "o" NORMAL << ">═════════════════════════╗" << endl;
+                cout << " " << name << endl;
+                cout << "╚═════════════════════════<" << color << "o" NORMAL << ">═════════════════════════╝" << endl << endl;
+                int counter = 0;
+                for (int i = 0; i < wares.size(); i++){
+                    cout << "  [ " << right << setfill('0') << setw(2) << (i + 1) << left << setfill(' ') << " ] "
+                    << wares.at(i).getColor() << setw(20) << wares.at(i).getName() << NORMAL;
+                    counter++;
+                    if(counter >= 2) {
+                        counter = 0;
+                        cout << endl;
+                    }
+                }
+                cout << endl;
+                cout << "╔═════════════════════════<" << color << "o" NORMAL << ">═════════════════════════╗" << endl;
+                cout << "[ # | Item to Buy ] [ 0 | Return ]" << endl;
+                cout << "╚═════════════════════════<" << color << "o" NORMAL << ">═════════════════════════╝" << endl << endl;
+            
+                cin >> choice;
+                cout << "> ";
+                if (choice > wares.size()) continue;
+                if (choice == 0) continue;
+                if(wares.at(choice - 1).getValue() > player.coins) cout << "You can't afford that." << endl;
+                else {
+                    Item bought = wares.at(choice - 1);
+                    addItem(bought);
+                    player.changeCoins(bought.getValue(), false);
+                    cout << "You bought " << bought.getColor() << bought.getName() << NORMAL << endl;
+                    pressEnter();
+                }
+            }
+        }
+        // Sell Menu
+        if(type == 2){
+            int choice = -1;
+            while(choice != 0){
+                system("cls");
+                cout << "╔═══════════════════════════════<" << color << "o" NORMAL << ">═══════════════════════════════╗" << endl;
+                cout << " " << name << endl;
+                cout << "╚═══════════════════════════════<" << color << "o" NORMAL << ">═══════════════════════════════╝" << endl << endl;
+                int counter = 0;
+                for (int i = 0; i < player.inventory.size(); i++){
+                    cout << "  [ " << right << setfill('0') << setw(2) << (i + 1) << left << setfill(' ') << " ] "
+                    << player.inventory.at(i).getColor() << setw(20) << player.inventory.at(i).getName() << NORMAL
+                    << " x" << right << setfill('0') << setw(2) << player.inventory.at(i).quantity;
+                    counter++;
+                    if(counter >= 2) {
+                        counter = 0;
+                        cout << endl;
+                    }
+                }
+                cout << endl;
+                cout << "╔═══════════════════════════════<" << color << "o" NORMAL << ">═══════════════════════════════╗" << endl;
+                cout << "[ # | Item to Sell ] [ 0 | Return ]" << endl;
+                cout << "╚═══════════════════════════════<" << color << "o" NORMAL << ">═══════════════════════════════╝" << endl << endl;
+
+                cin >> choice;
+                cout << "> ";
+                if (choice > player.inventory.size()) continue;
+                if (choice == 0) continue;
+
+                Item sold = player.inventory.at(choice - 1);
+
+                if(sold.getEnumCate() == KEYITEM || sold.getEnumCate() == SCROLL || sold.getEnumCate() == TOME){ 
+                    cout << "Better keep that with you..." << endl;
+                    Sleep(500);
+                }
+                else {
+                    removeItem(sold);
+                    player.changeCoins(sold.getValue(), true);
+                    cout << "You sold your " << sold.getColor() << sold.getName() << NORMAL << endl;
+                    pressEnter();
+                }
+            }
         }
     }
-    
 }
 
 void chest(Item key, vector<Item> loot, string rarityColor) { // Get weapons from these

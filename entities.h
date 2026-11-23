@@ -158,6 +158,7 @@ inline Item noneItem       ("Nothing", "???", DROP, WHITE, 0, NONE, NADA);
 // Drops ------------------------------------------------------------------------------------------------------------------
 // General / Common
 inline Item cloth          ("Cloth",          "A piece of ripped fabric.", DROP, GRAY, 10);
+inline Item flesh          ("Flesh",          "A sliver of meat, it could have come from anywhere.", DROP, GRAY, 10);
 inline Item tooth          ("Tooth",          "A crooked tooth pried from a beast's jaw.", DROP, GRAY, 8);
 inline Item ooz            ("Ooz",            "A jar of viscous slime that never quite stops moving.", DROP, GRAY, 10);
 inline Item leather        ("Leather",        "A worn piece of leather, dry and sewed.", DROP, GRAY, 15);
@@ -187,6 +188,8 @@ inline Item magicWand      ("Magic Wand", "A basic, yet straightforward spell ca
 
 // Intermidiate Weapons 
 
+inline Item corvinRifle    ("Ashen Rifle", "A standard issue Knight's Rifle, a bit worn. A gift from Corvin Ash.", WEAPON, GRAY, 15, BLEED, STAB);
+
 // Debug Weapons
 
 inline Item UltraBlade     ("Ultra Blade", "A blade that cuts through every form of resistance at once.", WEAPON, RED, 9999, DIVINE, ARCANE);
@@ -199,7 +202,7 @@ inline Item prisonerSet    ("Prisoner Set", "Darkened pants and shirt, with stee
 inline Item wildernessSet  ("Wilderness Set", "Flowing cotton robes, thick and comfortable.", ARMOR, GRAY, 5, NONE); // Traveller
 inline Item scholarSet     ("Scholar Set", "Intricate robes, given to graduates of the Universitas.", ARMOR, GRAY, 6, NONE); // Alchemist, Archanist
 
-inline Item banditSet      ("Bandit Set", "A black steel set of armor worn by Corvin Ash. His sacrifice will never be forgotten.", ARMOR, CYAN, 16, NONE);
+inline Item banditSet      ("Bandit Set", "A combonation of chain and steel armor coverd in black robes.", ARMOR, GREEN, 10, NONE);
 inline Item ashenSet       ("Ashen Set", "A black steel set of armor worn by Corvin Ash. His sacrifice will never be forgotten.", ARMOR, CYAN, 16, NONE);
 inline Item desertSet      ("Desert Dweller Set", "A light set of tobes and chainmail, airy and defensive.", ARMOR, GREEN, 17, NONE);
 
@@ -350,12 +353,12 @@ public:
 
 // Enemy("Name",  hp, atk, stanima, xp, silver, status to inflict, skill (amount of letters), weakness, drop, spellToLearnFrom)
 
-inline Enemy grimling      ("Grimling",  45, 10, 5, 15, 10, POISON, 1, STAB,      {cloth, tooth}, bezoar);
+inline Enemy grimling      ("Grimling",  45, 10, 5, 15, 10, POISON, 1, STAB,      {cloth, tooth, flesh}, bezoar);
 inline Enemy oozer         ("Oozer",     40, 10, 3, 15, 10, POISON, 1, CAUSTIC,   {ooz});
-inline Enemy bandit        ("Bandit",    45, 12, 5, 25, 20, BLEED,  1, LIGHTNING, {cloth, leather}, healingPotion);
-inline Enemy fangwolf      ("Fangwolf",  50, 10, 5, 30, 15, FEAR,   1, NADA,      {pelt, fang});
-inline Enemy duskhound     ("Duskhound", 50, 14, 5, 40, 25, CURSED, 1, STAB,      {pelt, fang});
-inline Enemy moonBear      ("Moon Bear", 60, 20, 7, 60, 25, FROZEN, 3, STAB,      {pelt, moonBearClaw});
+inline Enemy bandit        ("Bandit",    45, 12, 5, 25, 20, BLEED,  1, LIGHTNING, {cloth, leather, banditSet}, healingPotion);
+inline Enemy fangwolf      ("Fangwolf",  50, 10, 5, 30, 15, FEAR,   1, NADA,      {pelt, fang, flesh});
+inline Enemy duskhound     ("Duskhound", 50, 14, 5, 40, 25, CURSED, 1, STAB,      {pelt, fang, flesh});
+inline Enemy moonBear      ("Moon Bear", 60, 20, 7, 60, 25, FROZEN, 3, STAB,      {pelt, moonBearClaw, flesh});
 
 inline Enemy banditEnforcer("Bandit",    50, 12, 5, 25, 20, BLEED,  1, LIGHTNING, {cloth, leather}, healingPotion);
 

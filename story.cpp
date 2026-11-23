@@ -87,6 +87,7 @@ void quest2_MeetCorvin() {
 
             case 3:{ // finish fangwolf quest
                 dialougeBox("Civilain", GRAY, "CIVILIAN_4", true);
+                questTakeItems(pelt, 3);
             break;}
 
             case 4:{ // Meet Corvin
@@ -120,12 +121,35 @@ void quest3_FightBandits() {
         if (option == '1'){
             switch (part){
             case 1: { 
-                
+                dialougeBox("Corvin Ash", DEEPRED, "CORVIN_7", true);
+                int reply1 = reply({"Isn't that a bit dishonorable?.", "Don't underestimate me."});
+                if(reply1 == 1) dialougeBox("Corvin Ash", DEEPRED, "CORVIN_8a");
+                if(reply1 == 2) dialougeBox("Corvin Ash", DEEPRED, "CORVIN_8b");
+                dialougeBox("Corvin Ash", DEEPRED, "CORVIN_9");
+                dialougeBox("Corvin Ash", DEEPRED, "CORVIN_10", true);
+                cout << endl << "Hint: If a character tells you to fight something, use the fight feature in the main menu..." << endl;
+                pressEnter();
+                part++;
             break;}
 
             case 2:{
+                if(findItem(flesh) != -1) part++;
+                else cout << "Fight monsters until one drops flesh. You need it for the next quest." << endl;
+            break;}
+
+            case 3:{
+                dialougeBox("Corvin Ash", DEEPRED, "CORVIN_11");
+                addItem(corvinRifle);
+                narrationBox(SANDY, "NAR_4");
+                part++;
+            break;}
+
+            case 4:{
+                narrationBox(SANDY, "NAR_5");
+                narrationBox(SANDY, "NAR_6");
 
             break;}
+
 
             default: break;
             }
@@ -135,11 +159,19 @@ void quest3_FightBandits() {
 
 // Helper functions for streamlining the code above --------------------------
 
-bool questTakeItems(Item itemToTake, int amount){
-    for (int i = 0; i < amount; i++){
-        if(findItem) removeItem(itemToTake);
-        else return false;
+bool questTakeItems(Item itemToTake, int amount) {
+    int index = findItem(itemToTake);
+
+    // Check if item exists and player has enough
+    if (index == -1 || player.inventory.at(index).quantity < amount) {
+        return false;
     }
+
+    // Remove the required amount
+    for (int i = 0; i < amount; i++) {
+        removeItem(itemToTake);
+    }
+
     return true;
 }
 
