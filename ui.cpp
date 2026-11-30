@@ -76,14 +76,27 @@ string statusText(StatusType status){
 
 // looks more complex than it is, just prints out the battle UI based on the current enemy and player stats
 // Parameters: enemy -> enemy we are fighting, isPlayerTurn -> self explanitory, used bevcause player turn needs a different ui (slightly)
-void battleUI(Enemy enemy, bool isPlayerTurn, bool hasAssist) {
+void battleUI(Enemy enemy, bool isPlayerTurn) {
+    bool hasAssist = false;
+    if(enemy.enemyType == SPECIAL) hasAssist = true;
 
-    cout << "╔═════════════════════════════▪" << RED "■" NORMAL << "▪═════════════════════════════╗" << endl << endl;
-    cout << "  [ " << RED << enemy.name << NORMAL << " ]" << endl << "  Status: [ " << statusText(enemy.currentStatus) 
-    << " ] ATK: [ " << enemy.currentAttack << " ]" << " Item Used: " << ((enemy.usedItem) ? GREEN "✓" : RED "X") << NORMAL << endl << endl;
-    cout << "  HP:  " << "[ " << enemy.currentHealth << " / " << enemy.maxHealth << " ] "; 
-    percentBar(enemy.currentHealth, enemy.maxHealth, 35, RED, "■"); cout << endl << endl;
-    cout << "╚═════════════════════════════▪" << RED "■" NORMAL << "▪═════════════════════════════╝" << endl;
+    if(enemy.enemyType == BASIC){
+        cout << "╔═════════════════════════════▪" << RED "■" NORMAL << "▪═════════════════════════════╗" << endl << endl;
+        cout << "  [ " << RED << enemy.name << NORMAL << " ]" << endl << "  Status: [ " << statusText(enemy.currentStatus) 
+        << " ] ATK: [ " << enemy.currentAttack << " ]" << " Item Used: " << ((enemy.usedItem) ? GREEN "✓" : RED "X") << NORMAL << endl << endl;
+        cout << "  HP:  " << "[ " << enemy.currentHealth << " / " << enemy.maxHealth << " ] "; 
+        percentBar(enemy.currentHealth, enemy.maxHealth, 35, RED, "■"); cout << endl << endl;
+        cout << "╚═════════════════════════════▪" << RED "■" NORMAL << "▪═════════════════════════════╝" << endl;
+    }
+    else{
+        cout << "╔═════════════════════════════<" << RED "●" NORMAL << ">═════════════════════════════╗" << endl << endl;
+        cout << string((62 - (int)enemy.name.size()) / 2, ' ') << "[ " << enemy.name << " ]" << endl << " ";
+        percentBar(enemy.currentHealth, enemy.maxHealth, 56, RED, "■"); cout << endl;
+        cout << " [ " << enemy.currentHealth << " / " << enemy.maxHealth << " ] "; 
+        cout << " Status: [ " << statusText(enemy.currentStatus) << " ] ";
+        cout << " Item Used: " << ((enemy.usedItem) ? GREEN "✓" : RED "X") << NORMAL; cout << endl << endl;
+        cout << "╚═════════════════════════════<" << RED "●" NORMAL << ">═════════════════════════════╝" << endl;
+    }
 
     cout << "╔═════════════════════════════<" << BLUE "♦" NORMAL << ">═════════════════════════════╗" << endl << endl;
     cout << "  [ " << CYAN << player.name << NORMAL <<  " ]" << endl << "  Status: [ " 
@@ -174,15 +187,11 @@ Item inventory(Player& player, int type) {
         cout << endl << "║ Choose an Item to Inspect [ 0 | To Return ]                                                       ║";
         cout << endl << "╚═══════════════════════════════════════════════════════════════════════════════════════════════════╝" << endl;
 
-        int choice;
-        cout << "> ";
-        cin >> choice;
+        int choice = validInt(0, player.inventory.size());
+        if (choice == 0) return noneItem;
 
-        if(choice > 0) {
-            viewItem(player.inventory.at(choice - 1));
-            return player.inventory.at(choice - 1);
-        }
-        if(choice <= 0) return noneItem;
+        viewItem(player.inventory.at(choice - 1));
+        return player.inventory.at(choice - 1);
     }
     else if (type == 1) { // Battle Inventory
         system("cls");
@@ -210,9 +219,8 @@ Item inventory(Player& player, int type) {
         cout << "║ Choose an Item to Use                                         ║" << endl;
         cout << "╚═══════════════════════════════════════════════════════════════╝" << endl;
 
-        int choice;
-        cout << "> ";
-        cin >> choice;
+        int choice = validInt(0, fakeInventory.size());
+        if (choice == 0) return noneItem;
 
         Item chosenItem = fakeInventory.at(choice - 1);
         return chosenItem;
@@ -242,9 +250,8 @@ Item inventory(Player& player, int type) {
         cout << "║ Choose a Scroll to Learn                                      ║" << endl;
         cout << "╚═══════════════════════════════════════════════════════════════╝" << endl;
 
-        int choice;
-        cout << "> ";
-        cin >> choice;
+        int choice = validInt(0, fakeInventory.size());
+        if (choice == 0) return noneItem;
 
         Item chosenItem = fakeInventory.at(choice - 1);
         return chosenItem;
@@ -274,9 +281,8 @@ Item inventory(Player& player, int type) {
         cout << "║ Choose a Tome to Read                                         ║" << endl;
         cout << "╚═══════════════════════════════════════════════════════════════╝" << endl;
 
-        int choice;
-        cout << "> ";
-        cin >> choice;
+        int choice = validInt(0, fakeInventory.size());
+        if (choice == 0) return noneItem;
 
         Item chosenItem = fakeInventory.at(choice - 1);
         return chosenItem;
@@ -301,9 +307,8 @@ void beastiary() {
         }
     }
     cout << endl <<"╚═─═─═─═─═─═─═─═─═─═─═─═─═▪■▪═─═─═─═─═─═─═─═─═─═─═─═─═╝" << endl << endl;
-    int choice;
-    cout << "> ";
-    cin >> choice;
+    int choice = validInt(0, player.beastiary.size());
+    if (choice == 0) return;
 
     if(choice > 0) {
         viewEnemy(player.beastiary.at(choice - 1));
@@ -454,11 +459,8 @@ void gearMenu(){
     cout << " Equipped Armor Set: " << player.armor.getColor() << player.armor.getName() << NORMAL << endl;
     cout << "╚═════════════════════════<" << BLUE "♦" NORMAL << ">═════════════════════════╝" << endl << endl;
 
-    int choice;
     cout << "What would you like to change?" << endl << "[ 1 | Weapon ] [ 2 | Catalyst ] [ 3 | Armor ] [ 0 | Return ]" << endl << endl;
-    cout << "> ";
-
-    cin >> choice;
+    int choice = validInt(0, 3);
 
     if(choice == 0) return;
 
@@ -585,7 +587,7 @@ void levelUpScreen() {
     bool hasChosen = false;
 
     while(!hasChosen){
-        cout << "                     < Level Stats >" << endl << endl;
+        cout << "< Level Stats >" << endl << endl;
         cout << "─═════════════─ <" << BLUE "♦" NORMAL << "> ─═════════════─" << endl << endl;
 
         cout << "  [ 1 ]  Health............"       << player.maxHealth << endl;
@@ -662,7 +664,7 @@ char options() {
     cout << "│                                     │ │                                     │" << endl;
     cout << "╘═════════════════<" << BLUE "♦" NORMAL << ">═════════════════╛ ╘═════════════════<" << BLUE "♦" NORMAL << ">═════════════════╛" << endl;
     cout << "EXP ";
-    percentBar(player.experience, player.maxExperience, 71, BLUE, "■"); cout << endl << endl;
+    percentBar(player.experience, player.maxExperience, 71, BLUE, "▬"); cout << endl << endl;
 
     cout << "> ";
     char choice;
@@ -674,7 +676,7 @@ char options() {
     
         if(isTravelling == false) return '1'; 
         else {
-            cout << "You don't find much... (Return to the Story to keep going)" << endl << endl; 
+            cout << "You don't find much... ( Return to the Story to keep going )" << endl << endl; 
             Sleep(2000);
             return 'Z';
         }
@@ -686,14 +688,10 @@ char options() {
         break;
 
     case '3': // <-------------- BATTLE ---------------->
-        randomEncounter(); 
-        return '3'; 
-        break;
+        randomEncounter();  return '3';  break;
 
     case '4': // <-------------- TRAVEL ---------------->
-        travel();
-        return '4'; 
-        break;
+        travel(); return '4';  break;
 
     case '5': // <-------------- CRAFT ---------------->
 
@@ -701,47 +699,42 @@ char options() {
         break;
 
     case '6': // <-------------- BEASTIARY ---------------->
-        beastiary();
-        return '6'; 
-        break;
+        beastiary(); return '6';  break;
 
 
     /* INSPECT -----------------------------------------------------*/
     case 'a': // <-------------- ITEMS ---------------->
-        inventory(player, 0); return 'd'; 
-        return 'a'; 
-        break;
+        inventory(player, 0); return 'd';  return 'a';  break;
 
     case 'b': // <-------------- GEAR ---------------->
-        gearMenu();
-        return 'b'; 
-        break;
+        gearMenu(); return 'b';  break;
 
     case 'c': // <-------------- AMULETS ---------------->
-        equipAmuletUI();
-        return 'c'; 
-        break;
+        equipAmuletUI(); return 'c';  break;
 
     case 'd': // <-------------- SPELLS ---------------->
-        equipSpellUI();
-        return 'd'; 
-        break;
+        equipSpellUI(); return 'd';  break;
 
     case 'e': // <-------------- SKILLS ---------------->
-        equipSkillUI();
-        return 'e'; 
-        break;
+        equipSkillUI(); return 'e';  break;
 
     case 'f': // <-------------- STATS ---------------->
-        stats();
-        return 'f'; 
-        break;
+        stats(); return 'f';  break;
 
 
         /* Debug -----------------------------------------------------*/
-    case 's': // SKIP TO LATER QUEST
+    case 's': { // SKIP TO LATER QUEST
+        system("cls");
+        cout << "(Skip to later quest...)" << endl << endl;
+        for (int i = 0; i < questNames.size(); i++){
+            cout << "[ " << i+1 << " ] " << questNames.at(i) << endl;
+        }
 
-        return 's'; break;
+        int choice = validInt(1, questNames.size());
+
+        progress = choice;
+        
+        return 's'; break;}
     case 't': // INSTANT TEXT
         instantDialouge = true; return 't'; break;
     case 'u': // DEBUG STRENGTH
@@ -890,23 +883,23 @@ void dialougeBox(string name, string color, string tag, bool isLast) {
 }
 
 // Same as dialougeBox(), but with centering
-void narrationBox(string color, string tag) {
+void narrationBox(string color, string tag, bool isLast) {
     char lines[32][512];
     int count = loadDialogueLines(tag, lines);
 
-    int speed = 20;
+    int speed = (instantDialouge ? 0 : 17);
 
     if (count < 0) return;
 
     for (int i = 0; i < count; i++) {
         cout << HOME;
-        cout << "────────────────────────────────────────────────═════════ ❖ ═════════─────────────────────────────────────────────────" << endl << endl;
+        cout << "──────────────────────────────────────═════════════════⟪ ◇ ⟫═════════════════───────────────────────────────────────" << endl << endl;
 
         for (int j = 0; j < i; j++) {
             cout << string((118 - (int)strlen(lines[j])) / 2, ' ') << lines[j] << "\n";
         }
 
-        cout << endl << endl << "────────────────────────────────────────────────═════════ ❖ ═════════─────────────────────────────────────────────────" << endl;
+        cout << endl << endl << "──────────────────────────────────────═════════════════⟪ ◇ ⟫═════════════════───────────────────────────────────────" << endl;
         cout << "\033[3A";
 
         cout << string((118 - (int)strlen(lines[i])) / 2, ' ');
@@ -916,14 +909,14 @@ void narrationBox(string color, string tag) {
     }
 
     cout << "\033[3E";
-    pressEnter();
+    if (!isLast) pressEnter();
 }
 
 int reply(vector<string> replyChoices) {
 
     bool chosen = false;
 
-    cout << "───" << player.name << "──────────────────────────────────────────────────────────" << endl << endl;
+    cout << "─── " << player.name << " ──────────────────────────────────────────────────────────" << endl << endl;
 
     for (int i = 0; i < replyChoices.size(); i++){
         cout << i+1 << " | " << "\""<< replyChoices.at(i) << "\"" << endl;
@@ -1023,14 +1016,14 @@ void travel() {
     cout << "║                    _....,    ./                              .                 ║" << endl;
     cout << "║               _....;     \\...)               " << travelNum(9) << "             `                 ║" << endl;
     cout << "║              /                           Castle Norn        ',                 ║" << endl;
-    cout << "║              /                          ▲=--=-=-=-=--=▲      .,                ║" << endl;
-    cout << "║             :               ◦  ◦             " << travelNum(8) << "              .,               ║" << endl;
-    cout << "║           /          " << travelNum(7) << "  ◦      ◦   ◦   Castle Walls        .`                ║" << endl;
-    cout << "║           ;       Def.Reigon            ◦   ◦            ./                    ║" << endl;
-    cout << "║           ;            ◦    ◦  ◦   ◦                     ./                    ║" << endl;
-    cout << "║            \\                          ◦  " << travelNum(6) << "             ..                    ║" << endl;
-    cout << "║             .              " << travelNum(5) << "  ◦     Ver.Expanse         .\\                   ║" << endl;
-    cout << "║             .     ◦  ◦  Blue Lake  ◦      ◦                 .                  ║" << endl;
+    cout << "║              /   ▲▲    ▲                ▲=--=-=-=-=--=▲      .,                ║" << endl;
+    cout << "║             :  ▲    ▲       ◦  ◦             " << travelNum(8) << "              .,               ║" << endl;
+    cout << "║           /  ▲▲  ▲   " << travelNum(7) << "  ◦      ◦   ◦   Castle Walls        .`                ║" << endl;
+    cout << "║           ;   ▲   Def.Reigon            ◦   ◦            ./                    ║" << endl;
+    cout << "║           ;    ▲       ◦    ◦  ◦   ◦                     ./                    ║" << endl;
+    cout << "║            \\   ▲  ▲                   ◦  " << travelNum(6) << "             ..                    ║" << endl;
+    cout << "║             . ▲            " << travelNum(5) << "  ◦     Ver.Expanse         .\\                   ║" << endl;
+    cout << "║             .  ▲  ◦  ◦  Blue Lake  ◦      ◦                 .                  ║" << endl;
     cout << "║            ;    ◦        .--..         ◦                    .                  ║" << endl;
     cout << "║          ..   " << travelNum(4) << "      /      .\\                           ..     ,....,       ║" << endl;
     cout << "║         .`  Filmont    .       .           " << travelNum(2) << "            ..    /       \\      ║" << endl;
@@ -1047,10 +1040,7 @@ void travel() {
     cout << "╚════════════════════════════════════════════════════════════════════════════════╝" << endl;
     cout << "     [ # | Area to Travel To ] [ 11 | Return to Story ] [ 0 | Return to Menu ]     " << endl << endl;
 
-    int newLocation = 0;
-
-    cout << "> ";
-    cin >> newLocation;
+    int newLocation = validInt(0, 11);
 
 
     if(newLocation == 0) return;

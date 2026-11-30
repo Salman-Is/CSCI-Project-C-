@@ -7,7 +7,7 @@ When an Earl falls, the Sondering Bell tolls, and the crown lies open to any who
 Ten times it has rung. Ten times the land has burned. 
 Crownseekers have marched from every border to prove themselves in the old way, 
 by blade, by spell, and by blood. Between the wars, Linaura knew centuries of quiet. 
-People forgot the bell was waiting.
+The people forgot the bell was waiting.
 The tenth Earl, Elenora, ruled longest of all. Her name outlived her crown, and her reign wore her thin, 
 until little was left of her but a title and a tired voice. In time, she too was gone.
 The bell rings once more.
@@ -72,7 +72,7 @@ He's a former Knight of Linaura, and he too seeks to destroy the Blackbane Bandi
 I am a doctor, still. Take this healing potion, it will recover you in a pinch.
 Stay safe out there. Corvin can be a bit brash, but he's good people.
 
-[PART_2]
+[QUEST_2]
 ======================================================================================================================================
 ======================================================================================================================================
 
@@ -101,7 +101,7 @@ Defeat 3 of them and bring me their pelt, and the information is yours.
 
 [CIVILIAN_3b]
 Uugh, you fiend! Alright, alright, hes over by the grain silo near the wheat field.
-A bandit, you are, like all the rest! You are unfit for lordship!
+A bandit, you are, like all the rest! You are unfit for earlship!
 
 [CIVILIAN_4]
 Nicely done, Crownseeker. You're fit for earlship indeed. I shall hold up my end of the deal.
@@ -111,7 +111,6 @@ I heard he owns a RIFLE. I wouldn't mess with him without a few spells in my bac
 
 [NAR_3]
 You follow his directions and head towards the rusted silo in the distance.
-
 
 [CORVIN_1]
 Thats far enough kid, you lookin' for trouble? 
@@ -125,11 +124,10 @@ Fine. Corvin. Don't bother telling me your name, I'd only forget it. I see your 
 Few who come in such a state endure long enough to be remembered, and fewer still who seek the Crown.
 
 [CORVIN_3]
-S'pose that attack on the river in the outskirts was your party huh?
-I walked through it three days ago. Five bodies and one empty patch of mud
-where somebody got dragged off. I take it you were in that the empty patch?
+S'pose that attack on the river in the outskirts was your party huh? I walked through it three days ago. 
+Five bodies and one empty patch of mud where somebody got dragged off. I take it you were in that the empty patch?
 Huh. Didn't think someone with wounds like that would show up and bleed on my floor.
-Mind the rug. It's the only nice thing I own, and you're not helping.
+Mind the rug. It's the only nice thing I own, and you're tracking in dirt.
 
 [CORVIN_4]
 Bandits don't know the first thing about combat, but they have numbers. 
@@ -157,6 +155,10 @@ Feel free to prepare your weaponry in the meantime.
 What's in it for you? Do I look like I have a list?
 You get whatever they got, I don't care for stuff. We leave at dawn tommorow.
 Feel free to prepare your weaponry in the meantime.
+
+[QUEST_3]
+======================================================================================================================================
+======================================================================================================================================
 
 [CORVIN_7]
 Awake yet? If you ain't you best get up now, we haven't got much time for prep. Bandits operate at night you see.
@@ -191,16 +193,15 @@ meet me back here at the barn, I'll gather some weaponry before we head out.
 
 [CORVIN_11]
 Well done, you brought what we need. Here, I got a lil' somthing for you too. Might assist ya in escaping death.
-You can equip it if you like, it's up to you.
-Steel yourself, you know as well as I do what's ahead.
+You can equip it if you like, it's up to you. You know as well as I do what's ahead.
 
 [NAR_4]
-Corvin Ash hand's you an old rifle. It's wooden handle is worn and its metal barrel is rusted. 
-But it works nearly as well as it once had.
+Corvin Ash hand's you a long, thin blade. You stash it away for safekeeping.
 
 [NAR_5]
 You and Ash walk for about an hour until you reach an old Knight's Outpost.
-You start to understand why Ash is so keen on taking the Blackbane Bandits down...
+It's under the control of the Blackbane Bandits now.
+You start to understand why Ash is so keen on taking them down...
 
 You place the meat where the duskhounds can find them.
 When they do, the guards stationed at the front go on to fight them.
@@ -233,9 +234,52 @@ YOU RATS! I'll kill all of you! Three have died by my hands already, a further t
 
 [NAR_7]
 Blackbane hits the side of Corvins face with his fist, and he is knocked out.
-The Bandits drag you off into the hall while Blackbane drags Corvin into the dungeons below.
+The Bandits drag you off into the hall while Blackbane drags Corvin into a dark room.
+After forcibly taking your gear and armor, the Bandits throw you into a dark cell.
 
+[BANDIT_2]
+Get comfortable, Crownseeker, you have til dusk to enjoy this cell!
 
+[NAR_8]
+You are harshly thrown onto the rough stone floor of the cell.
+It's dark and cold, with nothing but a lantern illuminating the dark dungeon.
+You hear commotion upstairs, you need to leave, now. 
+What will you do?
+
+[NAR_9a]
+The lock looks like it can be picked. The knife Corvin gave you looks like it would fit right in.
+The Bandits forgot to check your boot. You take the knife out and pick the lock.
+It opens, you are free.
+
+[NAR_9b]
+The bars look strong. You wont get past them with brute strength alone.
+
+[NAR_9c]
+The lantern looks promising. You could start a fire and force the bandits to come down and stop it, and steal a key. 
+But it's too high up. You wont be able to reach it.
+
+[NAR_10]
+You sneak up the stairs and find your gear. 
+Nearby is Corvins rifle. You grab that too.
+The stirring draws the attention of the bandits.
+
+[BANDIT_3]
+Where do you think you're going? You think you can take on all of us?
+Hey boys! We have an escape artist in our midst! Lets take care of him before the boss finds out!
+
+[BANDIT_4]
+Hah, you think you'v- *cough* beaten us...
+The boss will *gasp* have your head... for... this...
+
+[NAR_11]
+You continue to follow the sounds of argumentation upstairs.
+The sounds are coming from behind that door. You bust the door down and hold up the rifle.
+Corvin is tied to a chair, Blackbane standing over him. You take a shot and it hits.
+His armor is dented and he cluches where it hit.
+
+[BLACKBANE_3]
+Heh, good shot, Crownseeker, but I won't go down that easily. Where are your manners?
+Didn't your mother teach you not to inturupt a conversation?  
 
 [END OF THE FILE]
 This is the end of the file. We needed that tag there because otherwise it might not

@@ -146,13 +146,9 @@ string chooseClass(){
     cout << "     [ 4 | Vanguard  ] [ 5 | Alchemist ] [ 6 | Archanist ]\n" << endl;
     cout << "                       [ 0 | Return    ]\n" << endl;
 
-    int choice;
-    cout << "> ";
-    cin >> choice;
+    int choice = validInt(0, 6);
 
-    if (choice < 0 || choice > 6){ // verefiy valid number 
-        return "NULL";
-    }
+    if (choice == 0) return "NULL";
 
     int confirmation = confirm("Are you sure? This choice cannot be changed."); 
 
@@ -327,9 +323,7 @@ void classScreen() {
     drawClassCards();
     cout << "  [ 1 | Choose ] [ 2 | Description ] [ 3 | Explain Abbreviations ] [ 4 | Random Class ]  \n" << endl;
 
-    int choice;
-    cout << "> ";
-    cin >> choice;
+    int choice = validInt(1, 4);
 
     switch (choice){
     case 1:
@@ -401,6 +395,37 @@ void giveEverything(){
     addItem(transferLaw);
 }
 
+/* ================= Input Validation ================= */
+
+char validChar(){
+    return 'a';
+}
+
+int validInt(int min, int max) {
+    int choice;
+    bool firstAttempt = true;
+
+    while (1) {
+        if (!firstAttempt)
+            cout << "\x1b[A"; // Move up one line
+
+        cout << "\r\x1b[2K> "; // to overwrite same line instead of having it clear everything
+        firstAttempt = false;
+
+        // Reset the fail state
+        if (!(cin >> choice)) {
+            cin.clear();
+            continue;
+        }
+        // Check bounds
+        if (choice < min || choice > max) {
+            continue;
+        }
+
+        return choice;
+    }
+}
+
 /* ================= Main ================= */
 
 void mainMenu() {
@@ -446,7 +471,6 @@ int main() {
     system("chcp 65001 > nul"); // For special ASCII characters
     system("cls");
     srand(time(NULL));
-    giveEverything();
 
     while (progress == -1) {
         system("cls");
@@ -464,6 +488,9 @@ int main() {
         switch(progress) {
             case 1: quest1_EnterMillmore(); break;
             case 2: quest2_MeetCorvin(); break;
+            case 3: quest3_FightBandits(); break;
+            case 4: break;
+            default: break;
         }
     }
 

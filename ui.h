@@ -6,7 +6,7 @@
 
 void bar(int currentVal, int maxVal, string color);
 void percentBar(int currentNum, int maxNum, int maxBars, string color, string icon);
-void battleUI(Enemy enemy, bool isPlayerTurn, bool hasAssist);
+void battleUI(Enemy enemy, bool isPlayerTurn);
 char options();
 string statusText(StatusType status);
 int selectSpellUI(Player& player);
@@ -20,7 +20,7 @@ void addItem(Item itemToAdd);
 void removeItem(Item itemToRemove);
 
 void dialougeBox(string name, string color, string tag, bool isLast = false);
-void narrationBox(string color, string tag);
+void narrationBox(string color, string tag, bool isLast = false);
 int reply(vector<string> replyChoices);
 
 void viewItem(Item item);

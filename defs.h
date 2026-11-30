@@ -15,6 +15,7 @@
 #include <conio.h>
 #include <functional>
 #include <fstream>
+#include <cctype>
 
 #include <mmsystem.h>
 #pragma comment(lib, "winmm.lib")
@@ -56,8 +57,10 @@ using namespace std;
 #define UNTALIC "\033[23m"
 #define RESETCURSOR "\033[H"
 
+// QUESTS
 void quest1_EnterMillmore();
 void quest2_MeetCorvin();
+void quest3_FightBandits();
 
 enum StatusType{
     NONE,     /* does nothing (WHITE) */
@@ -89,6 +92,7 @@ enum DamageType{
 };
 
 enum ItemType{ DROP, WEAPON, CATALYST, ARMOR, AMULET, POTION, ARTIFACT, CURE, SCROLL, TOME, KEYITEM, };
+enum EnemyType{ BASIC, SPECIAL, BOSS, }; //Basic -> normal enemy, Special -> boss with assist, Boss - > normal boss
 
 enum SpellType{ 
     NOPE,       /* For no type of spell */
@@ -105,10 +109,12 @@ enum SpellType{
 //main
 void pressEnter();
 void specialPrint(string text, string color, int speed);
+int validInt(int min, int max);
 
 extern int location;
 extern vector<int> unlockedAreas;
 extern vector<string> areaNames;
+extern vector<string> questNames;
 extern int progress;
 extern bool isTravelling;
 

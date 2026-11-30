@@ -3,8 +3,45 @@
 #include "ui.h"
 #include "events.h"
 
-void searchArea() { // Find stuff
 
+
+void searchDecor(){
+    system("cls");
+    cout << "Where you you like to search?" << endl << endl;
+
+    cout << "╔═══════════╗                                          " << endl;
+    cout << "║  ■  ■  ■  ║                                          " << endl;
+    cout << "║   ╔═══╗   ║                ■                         " << endl;
+    cout << "║   ║   ║   ╠════╗           │           ╔══╦══╗       " << endl;
+    cout << "║   ╚═══╝   ║    ║           │     ╔═════╗  ║          " << endl;
+    cout << "║           ║    ║           │     ║     ║  ║  ■       " << endl;
+    cout << "╚═══════════╩════╝       ════╧══╧══╩═════╩══╩══╧═╧══   " << endl;
+    cout << "   [ 1 | Shop ]              [ 2 | The Wilderness ]    " << endl << endl;
+}
+
+void searchArea() { // Find stuff
+    searchDecor();
+    int choice = validInt(1,2);
+    if(choice == 1){ // Shopping only
+        switch (location){
+        case 2: shop("Eric",   {healingPotion, healingElixer, bandages, bezoar, magicWand, focusTrinket, oilPot, ironKnuckle, apprenticePin}, GRAY); break;
+        case 3: shop("Lorne",  {healingElixer, chamomile, snowflakeCharm, injection, nail, rosaries, strongPotion, emberBead, athanorCharm}, SANDY); break;
+        case 4: shop("Phenyl", {focusCharm, boilPotion, lightningBottle, unwiltingRose, medicinalHerbs, bellFragment, warmingStone, lunarStone}, GOLD); break;
+
+        case 5: shop("Eric",   {healingPotion, healingElixer, bandages, bezoar, magicWand, focusTrinket, oilPot, ironKnuckle, apprenticePin}, GRAY); break;
+        case 6: shop("Eric",   {healingPotion, healingElixer, bandages, bezoar, magicWand, focusTrinket, oilPot, ironKnuckle, apprenticePin}, GRAY); break;
+        case 7: shop("Eric",   {healingPotion, healingElixer, bandages, bezoar, magicWand, focusTrinket, oilPot, ironKnuckle, apprenticePin}, GRAY); break;
+        case 8: shop("Eric",   {healingPotion, healingElixer, bandages, bezoar, magicWand, focusTrinket, oilPot, ironKnuckle, apprenticePin}, GRAY); break;
+        case 9: shop("Eric",   {healingPotion, healingElixer, bandages, bezoar, magicWand, focusTrinket, oilPot, ironKnuckle, apprenticePin}, GRAY); break;
+        
+        default:
+            break;
+        }
+    }
+    else{
+
+    }
+    
 }
 
 void loreTablet(string text) {

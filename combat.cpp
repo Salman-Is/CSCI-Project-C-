@@ -7,6 +7,7 @@ void useStrike(Enemy& enemy);
 void useSpell(Enemy& enemy);
 void useItem(Enemy& enemy);
 void useSkill(Player& player, Enemy& enemy, Ability& ability);
+void assist(Player& player, Enemy& enemy);
 bool flee(Enemy& enemy);
 
 void applyStatus(StatusType* status, StatusType newStatus);
@@ -187,7 +188,7 @@ int battle(Enemy enemy){
             if (player.isAlive() == false){break;}
             
             cout << BOLD << "                         < Your Turn >" << UNBOLD << endl;
-            battleUI(enemy, true, false);
+            battleUI(enemy, true);
             cout << "What will you do? > ";
             int choice;
             cin >> choice;
@@ -196,7 +197,7 @@ int battle(Enemy enemy){
             case 2:  useSpell(enemy);  break;
             case 3:  useSkill(player, enemy, player.skill); break;
             case 4:  useItem(enemy);   break;
-            case 5:  /* code */   break;
+            case 5:  if(enemy.enemyType == SPECIAL) assist(player, enemy); break;
             case 6:  
             
             if(flee(enemy)) {
@@ -217,7 +218,7 @@ int battle(Enemy enemy){
             if (enemy.isAlive() == false){break;}
 
             cout << BOLD << "                        < Enemy Turn >" << UNBOLD << endl;
-            battleUI(enemy, false, false);
+            battleUI(enemy, false);
             Sleep(2000);
             int damage = enemyTurn(player, enemy, enemy.currentStamina, enemy.skillLevel);
             // Enemy used an attack
@@ -304,7 +305,7 @@ int tutorialBattle(Enemy enemy) {
                 cout << "Make sure that becomes 0 before yours does!" << endl << endl;
             }
 
-            battleUI(enemy, true, false);
+            battleUI(enemy, false);
 
             if (firstTurn) {
                 cout << endl;
@@ -318,7 +319,7 @@ int tutorialBattle(Enemy enemy) {
 
                 firstTurn = false;
                 system("cls");
-                battleUI(enemy, true, false);
+                battleUI(enemy, false);
             }
 
             cout << "What will you do? > ";
@@ -380,7 +381,7 @@ int tutorialBattle(Enemy enemy) {
             }
 
             cout << BOLD << "            < Enemy Turn >" << UNBOLD << endl;
-            battleUI(enemy, false, false);
+            battleUI(enemy, false);
 
             cout << enemy.name << " is preparing to attack!" << endl;
             cout << "Get ready, the enemy will swing at you in a pattern." << endl;
@@ -661,7 +662,7 @@ void useSpell(Enemy& enemy){
     }
     
     system("cls");
-    battleUI(enemy, true, false);
+    battleUI(enemy, false);
 
     spell = player.spells.at(choice);
 
@@ -791,6 +792,16 @@ void useSkill(Player& player, Enemy& enemy, Ability& ability) {
     system("cls");
 }
 
+void assist(Player& player, Enemy& enemy){
+    Assist assister;
+    if(enemy.name == "Blackbane") assister = corvinAsh;
+
+    int state = 0;
+    assister.effect(player, enemy, state);
+    pressEnter();
+    system("cls");
+}
+
 bool flee(Enemy& enemy) {
     int baseChance = 50;  // 50% base chance to flee
     int staminaDiff = player.currentStamina - enemy.currentStamina;   // or whatever enemy stat makes sense
@@ -856,7 +867,7 @@ int enemyTurn(Player& player, Enemy& enemy, int patternLength, int difficultyLev
 
         Sleep(200); cout << endl << "3, "; Sleep(900); cout << "2, "; Sleep(900); cout << "1"; Sleep(100);
         system("cls");
-        battleUI(enemy, false, false);
+        battleUI(enemy, false);
         
         cout << "Enter counter sequence: " << BOLD << BLUE;
         cin >> user_pat;
@@ -932,6 +943,10 @@ void enemyUseItem(Enemy& enemy){
     if (item.getEnumCate() == POTION){
         cout << "The enemy drank a " << item.getName() << " !" << endl;
     }
+
+    if(item.getEnumCate() == DROP){
+        cout << "The enemy consumed a " << item.getName() << " !" << endl;
+    }
     
     if(item.getEnumCate() == CURE){
         if(enemy.currentStatus == item.status) {
@@ -941,6 +956,10 @@ void enemyUseItem(Enemy& enemy){
     }
 
     // < Heal >
+    if(item.getName() == flesh.getName()) {
+        enemy.heal((int)(enemy.maxHealth * 0.1));
+    }
+
     if(item.getName() == healingPotion.getName()) {
         enemy.heal(item.getValue());
     }

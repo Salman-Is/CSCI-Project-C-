@@ -3,8 +3,12 @@
 #include "ui.h"
 #include "combat.h"
 
+vector<string> questNames = {"Enter Linaura", "Corvin Ash", "Attack on Blackbane"};
+
 // Enemy Groups for the story
-inline vector<Enemy> fangwolfPack = { fangwolf, fangwolf, fangwolf };
+vector<Enemy> fangwolfPack = { fangwolf, fangwolf, fangwolf };
+vector<Enemy> banditGroup = { bandit, bandit, bandit };
+
 bool questTakeItems(Item itemToTake, int amount);
 
 void quest_Template() {
@@ -115,7 +119,7 @@ void quest2_MeetCorvin() {
 }
 
 void quest3_FightBandits() {
-    while(progress == 1){
+    while(progress == 3){
         static int part = 1;
         char option = options();
         if (option == '1'){
@@ -139,7 +143,7 @@ void quest3_FightBandits() {
 
             case 3:{
                 dialougeBox("Corvin Ash", DEEPRED, "CORVIN_11");
-                addItem(corvinRifle);
+                addItem(longKnife);
                 narrationBox(SANDY, "NAR_4");
                 part++;
             break;}
@@ -147,6 +151,25 @@ void quest3_FightBandits() {
             case 4:{
                 narrationBox(SANDY, "NAR_5");
                 narrationBox(SANDY, "NAR_6");
+                dialougeBox("Brutus Blackbane", BLACK, "BLACKBANE_1", true);
+                int reply2 = reply({"You'll pay for what you've done Blackbane!"});
+                dialougeBox("Brutus Blackbane", BLACK, "BLACKBANE_2");
+                dialougeBox("Bandit", BLACK, "BANDIT_1");
+                dialougeBox("Corvin Ash", DEEPRED, "BANDIT_12", true);
+                narrationBox(DARKBLUE, "NAR_7");
+                dialougeBox("Bandit", BLACK, "BANDIT_2");
+                bool isRight = false;
+                while(!isRight){
+                    narrationBox(DARKBLUE, "NAR_8", true);
+                    int reply3 = reply({"Inspect the Lock.", "Inspect the bars.", "Inspect the lantern."});
+                    if(reply3 == 1) narrationBox(DARKBLUE, "NAR_9a");
+                    if(reply3 == 2) narrationBox(DARKBLUE, "NAR_9b");
+                    if(reply3 == 3) narrationBox(DARKBLUE, "NAR_9c");
+                }
+                narrationBox(DARKBLUE, "NAR_10");
+                dialougeBox("Bandit", BLACK, "BANDIT_3");
+                gauntlet(banditGroup, "Bandit", "Blackbane Bandits");
+                dialougeBox("Bandit", BLACK, "BANDIT_4");
 
             break;}
 
@@ -164,6 +187,7 @@ bool questTakeItems(Item itemToTake, int amount) {
 
     // Check if item exists and player has enough
     if (index == -1 || player.inventory.at(index).quantity < amount) {
+        cout << "You don't have enough " << itemToTake.getColor() << itemToTake.getName() << NORMAL "." << endl;
         return false;
     }
 
